@@ -201,6 +201,24 @@
   }
   .file-status.error { color: #ff9d7a; }
 
+  /* ---------- 참고 연주 링크 ---------- */
+  .ref-row { margin: 0 0 14px 0; }
+  .ref-row a {
+    display: block;
+    padding: 15px 18px;
+    min-height: 54px;
+    background: #22262f;
+    border: 1px solid #f2b33d;
+    border-radius: 12px;
+    color: #f2b33d;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+  }
+  .ref-row a:active { background: #303642; }
+
   /* ---------- 타브 악보 (불러온 곡) ---------- */
   .sheet-cell.tab-cell { width: calc(50% - 8px); text-align: left; padding: 11px 14px 13px 14px; }
   .tab-chords { color: #f2b33d; font-size: 19px; font-weight: 800; min-height: 24px; }
@@ -261,6 +279,10 @@
     <button type="button" id="resetSongBtn" style="display:none;">기본 곡으로 돌아가기</button>
     <div class="file-status" id="fileStatus">기타프로 파일(.gp5)을 고르면 그 곡으로 바뀝니다. 같은 폴더에 song.gp5 파일이 있으면 자동으로 불러옵니다.</div>
     <input type="file" id="fileInput" style="display:none;" />
+  </div>
+
+  <div class="ref-row">
+    <a href="https://www.facebook.com/reel/2764328253984627/" target="_blank" rel="noopener">&#9654; 참고 연주 보기 &middot; All Guitars의 Europa (페이스북 릴스)</a>
   </div>
 
   <div class="layout">
