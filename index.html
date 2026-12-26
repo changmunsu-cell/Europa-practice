@@ -6,11 +6,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="Europa 연습" />
+<meta name="apple-mobile-web-app-title" content="기타 연습" />
 <meta name="theme-color" content="#0d0f12" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
-<title>Europa 연습 앱</title>
+<title>기타 연습 앱</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(242,179,61,0.25); }
   html { background: #0d0f12; }
@@ -138,6 +138,80 @@
   .stat .k { font-size: 15px; color: #9d968a; margin-top: 2px; }
   .foot { color: #8f897e; font-size: 15px; line-height: 1.6; padding: 2px 4px 0 4px; }
   .foot b { color: #cfc9bc; }
+
+  /* ---------- 연습 / 악보 전환 ---------- */
+  .view-toggle { margin: 0 -4px 14px -4px; }
+  .view-toggle button { min-height: 58px; font-size: 21px; }
+  #sheetView { display: none; }
+  body.sheet-mode #sheetView { display: block; }
+  body.sheet-mode .col-stage { display: none; }
+  body.sheet-mode .col-controls {
+    width: 100%; padding: 0;
+    display: flex; flex-wrap: wrap;
+  }
+  body.sheet-mode .col-controls .play { width: calc(100% - 14px); margin: 0 7px 14px 7px; }
+  body.sheet-mode .col-controls .panel { width: calc(33.333% - 14px); margin: 0 7px 14px 7px; }
+  body.sheet-mode .col-controls .stats-panel { display: none; }
+
+  /* ---------- 코드 악보 ---------- */
+  .sheet-head { display: flex; flex-wrap: wrap; align-items: baseline; }
+  .sheet-title { font-size: 25px; font-weight: 800; margin-right: 14px; }
+  .sheet-pos { color: #f2b33d; font-size: 19px; font-weight: 700; }
+  .sheet-pos b { color: #ffffff; }
+  .sheet-status { color: #b6aea0; font-size: 16px; margin: 6px 0 16px 0; min-height: 22px; }
+  .sheet-sec { margin-bottom: 22px; }
+  .sheet-sec-title { font-size: 21px; font-weight: 800; color: #d8d2c6; margin-bottom: 9px; }
+  .sheet-sec-title span { color: #9d968a; font-size: 15px; font-weight: 600; margin-left: 8px; }
+  .sheet-grid { display: flex; flex-wrap: wrap; margin: 0 -4px; }
+  .sheet-cell {
+    width: calc(25% - 8px);
+    margin: 4px;
+    background: #22262f;
+    border: 1px solid #333945;
+    border-radius: 12px;
+    padding: 11px 6px 13px 6px;
+    text-align: center;
+    min-height: 98px;
+  }
+  .sheet-cell .bar-no { color: #9d968a; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .sheet-cell .ch { font-size: 30px; font-weight: 800; line-height: 1.3; word-break: keep-all; }
+  .sheet-cell .ch.two { font-size: 24px; line-height: 1.35; }
+  .sheet-cell .beats { color: #9d968a; font-size: 13px; margin-top: 4px; }
+  .sheet-cell.cur { background: #f2b33d; border-color: #f2b33d; color: #191204; }
+  .sheet-cell.cur .bar-no, .sheet-cell.cur .beats { color: #5c430a; }
+
+  /* ---------- 코드 운지 그림 ---------- */
+  .diagram-grid { display: flex; flex-wrap: wrap; margin: 0 -4px; }
+  .diagram { width: 20%; padding: 8px 4px; text-align: center; }
+  .diagram .d-name { font-size: 19px; font-weight: 800; margin-bottom: 2px; word-break: keep-all; }
+  .diagram svg { max-width: 100%; height: auto; }
+  .diagram .d-fing { color: #b6aea0; font-size: 16px; font-weight: 700; letter-spacing: 2px; }
+
+  /* ---------- 스케일 안내 ---------- */
+  .scale-notes { font-size: 30px; font-weight: 800; letter-spacing: 1px; margin: 2px 0 10px 0; }
+  .scale-text { font-size: 17px; line-height: 1.6; color: #d8d2c6; margin: 0 0 8px 0; }
+  .scale-text b { color: #f2b33d; }
+
+  /* ---------- 기타프로 파일 ---------- */
+  .file-row { display: flex; flex-wrap: wrap; align-items: center; margin: 0 -4px 14px -4px; }
+  .file-row button { margin: 4px; padding: 10px 18px; min-height: 54px; }
+  .file-status {
+    -webkit-flex: 1 1 280px; flex: 1 1 280px;
+    color: #b6aea0; font-size: 15px; line-height: 1.55; margin: 4px 6px;
+  }
+  .file-status.error { color: #ff9d7a; }
+
+  /* ---------- 타브 악보 (불러온 곡) ---------- */
+  .sheet-cell.tab-cell { width: calc(50% - 8px); text-align: left; padding: 11px 14px 13px 14px; }
+  .tab-chords { color: #f2b33d; font-size: 19px; font-weight: 800; min-height: 24px; }
+  .sheet-cell.cur .tab-chords { color: #191204; }
+  .tab {
+    font-family: Menlo, Consolas, "Courier New", monospace;
+    font-size: 16px; line-height: 1.5;
+    margin: 4px 0 0 0; white-space: pre; overflow: hidden;
+    color: #e8e2d4;
+  }
+  .sheet-cell.cur .tab { color: #191204; }
   @media (max-width: 820px) {
     .col-stage, .col-controls { width: 100%; }
     .now-chord { font-size: 82px; min-height: 90px; }
@@ -153,13 +227,40 @@
     .play { font-size: 28px; min-height: 76px; }
     .chip { font-size: 13px; padding: 7px 8px; }
   }
+  @media (max-width: 900px) {
+    body.sheet-mode .col-controls .panel { width: calc(50% - 14px); }
+  }
+  @media (max-width: 640px) {
+    body.sheet-mode .col-controls .panel { width: calc(100% - 14px); }
+    .sheet-cell { min-height: 82px; padding: 9px 3px 10px 3px; }
+    .sheet-cell .ch { font-size: 19px; }
+    .sheet-cell .ch.two { font-size: 15px; }
+    .sheet-cell .bar-no { font-size: 12px; }
+    .diagram { width: 33.333%; }
+    .diagram .d-name { font-size: 16px; }
+    .scale-notes { font-size: 24px; }
+    .sheet-cell.tab-cell { width: calc(100% - 8px); }
+    .tab { font-size: 15px; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <h1>Santana &middot; Europa</h1>
-    <div class="sub">기타 연습용 백킹 &middot; 멜로디 없이 반주만 나옵니다</div>
+    <h1>기타 연습 앱</h1>
+    <div class="sub" id="songSub">Santana &middot; Europa (기본 샘플)</div>
+  </div>
+
+  <div class="btn-row view-toggle" id="viewRow">
+    <button type="button" data-view="practice" class="on" aria-pressed="true">연습</button>
+    <button type="button" data-view="sheet" aria-pressed="false">악보</button>
+  </div>
+
+  <div class="file-row">
+    <button type="button" id="openFileBtn">기타프로 파일 열기</button>
+    <button type="button" id="resetSongBtn" style="display:none;">기본 곡으로 돌아가기</button>
+    <div class="file-status" id="fileStatus">기타프로 파일(.gp5)을 고르면 그 곡으로 바뀝니다. 같은 폴더에 song.gp5 파일이 있으면 자동으로 불러옵니다.</div>
+    <input type="file" id="fileInput" style="display:none;" />
   </div>
 
   <div class="layout">
@@ -185,7 +286,7 @@
     <div class="col-controls">
       <button type="button" class="play" id="playBtn">&#9654; 재생</button>
 
-      <div class="panel">
+      <div class="panel" id="sectionPanel">
         <p class="group-label">구간 반복</p>
         <div class="btn-row" id="sectionRow">
           <button type="button" data-section="ALL">전체</button>
@@ -199,7 +300,7 @@
       <div class="panel">
         <p class="group-label">템포</p>
         <div class="tempo-num"><span id="bpmText">60</span> <small>BPM</small></div>
-        <input type="range" id="bpmRange" min="45" max="90" step="1" value="60" aria-label="템포 BPM" />
+        <input type="range" id="bpmRange" min="40" max="200" step="1" value="60" aria-label="템포 BPM" />
         <div class="btn-row">
           <button type="button" id="bpmMinus">-5</button>
           <button type="button" id="bpm60">60 느리게</button>
@@ -209,10 +310,10 @@
         <div class="btn-row" style="margin-top:8px;">
           <button type="button" id="autoBtn" aria-pressed="false">자동 속도 올리기 꺼짐</button>
         </div>
-        <div class="group-note">켜면 한 바퀴 돌 때마다 2 BPM씩 올라가 최대 75 BPM까지 갑니다.</div>
+        <div class="group-note" id="autoNote">켜면 한 바퀴 돌 때마다 2 BPM씩 올라가 최대 75 BPM까지 갑니다.</div>
       </div>
 
-      <div class="panel">
+      <div class="panel" id="keyPanel">
         <p class="group-label">키 바꾸기</p>
         <div class="btn-row" id="keyRow">
           <button type="button" data-shift="-3">Am (-3)</button>
@@ -226,17 +327,42 @@
         <div class="btn-row" id="partRow">
           <button type="button" data-part="drums" class="on" aria-pressed="true">드럼</button>
           <button type="button" data-part="bass" class="on" aria-pressed="true">베이스</button>
-          <button type="button" data-part="organ" class="on" aria-pressed="true">오르간</button>
+          <button type="button" data-part="organ" class="on" aria-pressed="true" id="organBtn">오르간</button>
           <button type="button" data-part="metro" aria-pressed="false">메트로놈</button>
         </div>
       </div>
 
-      <div class="panel">
+      <div class="panel stats-panel">
         <div class="stats">
           <div class="stat"><div class="v" id="timeText">00:00</div><div class="k">연습 시간</div></div>
           <div class="stat"><div class="v" id="loopText">0회</div><div class="k">완료한 반복</div></div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <div id="sheetView">
+    <div class="panel">
+      <div class="sheet-head">
+        <div class="sheet-title" id="sheetTitleText">코드 악보</div>
+        <div class="sheet-pos" id="sheetPos"></div>
+      </div>
+      <div class="sheet-status" id="sheetStatus"></div>
+      <div id="sheetSections"></div>
+      <div class="group-note" id="sheetNote">재생하면 지금 연주 중인 마디가 노랗게 표시됩니다. 위에서 키를 바꾸면 악보의 코드 이름도 함께 바뀝니다.</div>
+    </div>
+
+    <div class="panel" id="diagramPanel">
+      <p class="group-label">코드 운지 (원곡 Cm 기준)</p>
+      <div class="diagram-grid" id="diagramGrid"></div>
+      <div class="group-note">아래 숫자는 6번줄부터 1번줄까지 누르는 프렛입니다. x는 치지 않는 줄, 0은 개방현입니다. 키를 바꾼 경우 운지 그림은 원곡 Cm 기준 그대로이니 참고만 하세요.</div>
+    </div>
+
+    <div class="panel" id="scalePanel">
+      <p class="group-label">스케일 안내</p>
+      <div class="scale-notes">C &middot; D &middot; Eb &middot; F &middot; G &middot; Ab &middot; Bb</div>
+      <p class="scale-text">C minor에서는 위 음들을 주로 씁니다. G7로 바뀌는 구간에서는 Bb 대신 <b>B음</b>을 쓰면 Cm으로 돌아가는 느낌이 강해집니다.</p>
+      <p class="scale-text">기타프로 파일을 보내 주시면 멜로디 음표 악보도 여기에 넣을 수 있습니다.</p>
     </div>
   </div>
 
@@ -253,11 +379,24 @@
   /* ---------- 곡 데이터 (원곡 Cm 기준) ---------- */
   var NOTE_NAMES = ["C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"];
   var CHORD_TYPES = {
-    "7sus4": { suffix: "7sus4", notes: [0, 5, 7, 10] },
+    "":      { suffix: "",      notes: [0, 4, 7] },
+    "5":     { suffix: "5",     notes: [0, 7] },
+    "6":     { suffix: "6",     notes: [0, 4, 7, 9] },
     "7":     { suffix: "7",     notes: [0, 4, 7, 10] },
+    "7sus4": { suffix: "7sus4", notes: [0, 5, 7, 10] },
+    "7sus2": { suffix: "7sus2", notes: [0, 2, 7, 10] },
+    "sus4":  { suffix: "sus4",  notes: [0, 5, 7] },
+    "sus2":  { suffix: "sus2",  notes: [0, 2, 7] },
     "maj7":  { suffix: "maj7",  notes: [0, 4, 7, 11] },
     "m":     { suffix: "m",     notes: [0, 3, 7] },
-    "m7":    { suffix: "m7",    notes: [0, 3, 7, 10] }
+    "m6":    { suffix: "m6",    notes: [0, 3, 7, 9] },
+    "m7":    { suffix: "m7",    notes: [0, 3, 7, 10] },
+    "mMaj7": { suffix: "mMaj7", notes: [0, 3, 7, 11] },
+    "dim":   { suffix: "dim",   notes: [0, 3, 6] },
+    "aug":   { suffix: "aug",   notes: [0, 4, 8] },
+    "add9":  { suffix: "add9",  notes: [0, 4, 7, 14] },
+    "9":     { suffix: "9",     notes: [0, 4, 7, 10, 14] },
+    "m9":    { suffix: "m9",    notes: [0, 3, 7, 10, 14] }
   };
   /* 루트 음높이: C=0, Eb=3, F=5, G=7, Ab=8, Bb=10 */
   function seg(root, type, beats, startBeat) {
@@ -300,12 +439,398 @@
                .concat(makeBars("아웃트로", OUT_RAW)) }
   };
 
+  /*GP-PARSER-START*/
+  /* ---------- 기타프로(GP5) 파서: 외부 라이브러리 없이 직접 구현 ---------- */
+  function gpDecodeString(bytes) {
+    var end = bytes.length, i, ascii = true, s = "";
+    while (end > 0 && bytes[end - 1] === 0) { end -= 1; }
+    for (i = 0; i < end; i++) { if (bytes[i] > 127) { ascii = false; break; } }
+    var sub = bytes.subarray ? bytes.subarray(0, end) : bytes.slice(0, end);
+    if (ascii) {
+      for (i = 0; i < end; i++) { s += String.fromCharCode(bytes[i]); }
+      return s;
+    }
+    if (typeof TextDecoder !== "undefined") {
+      try { return new TextDecoder("utf-8", { fatal: true }).decode(sub); } catch (e) {}
+      try {
+        var s2 = new TextDecoder("euc-kr").decode(sub);
+        if (s2.indexOf("�") < 0) { return s2; }
+      } catch (e2) {}
+    }
+    for (i = 0; i < end; i++) { s += String.fromCharCode(bytes[i]); }
+    return s;
+  }
+
+  function GPReader(bytes) { this.b = bytes; this.pos = 0; }
+  GPReader.prototype.ensure = function (n) {
+    if (this.pos + n > this.b.length) { throw new Error("파일이 중간에 끊겼습니다"); }
+  };
+  GPReader.prototype.skip = function (n) { this.ensure(n); this.pos += n; };
+  GPReader.prototype.u8 = function () { this.ensure(1); return this.b[this.pos++]; };
+  GPReader.prototype.i8 = function () { var v = this.u8(); return v > 127 ? v - 256 : v; };
+  GPReader.prototype.i16 = function () {
+    this.ensure(2);
+    var v = this.b[this.pos] | (this.b[this.pos + 1] << 8);
+    this.pos += 2;
+    return v > 32767 ? v - 65536 : v;
+  };
+  GPReader.prototype.i32 = function () {
+    this.ensure(4);
+    var v = this.b[this.pos] | (this.b[this.pos + 1] << 8) |
+      (this.b[this.pos + 2] << 16) | (this.b[this.pos + 3] << 24);
+    this.pos += 4;
+    return v;
+  };
+  GPReader.prototype.bytes = function (n) {
+    this.ensure(n);
+    var out = this.b.subarray ? this.b.subarray(this.pos, this.pos + n)
+                              : this.b.slice(this.pos, this.pos + n);
+    this.pos += n;
+    return out;
+  };
+  GPReader.prototype.byteSizeString = function (count) {
+    var size = this.u8();
+    var data = this.bytes(count);
+    return gpDecodeString(data.subarray ? data.subarray(0, Math.min(size, count))
+                                         : data.slice(0, Math.min(size, count)));
+  };
+  GPReader.prototype.intSizeString = function () {
+    var count = this.i32();
+    if (count < 0 || count > 1048576) { throw new Error("문자열 길이가 올바르지 않습니다"); }
+    return gpDecodeString(this.bytes(count));
+  };
+  GPReader.prototype.intByteSizeString = function () {
+    var count = this.i32();
+    if (count < 1) { return ""; }
+    if (count > 1048576) { throw new Error("문자열 길이가 올바르지 않습니다"); }
+    return this.byteSizeString(count - 1);
+  };
+
+  var GP_CHORD_TYPE_KEYS = ["", "7", "maj7", "6", "m", "m7", "mMaj7", "m6",
+    "sus2", "sus4", "7sus2", "7sus4", "dim", "aug", "5"];
+  var GP_CHORD_TYPE_SUFFIX = ["", "7", "maj7", "6", "m", "m7", "mMaj7", "m6",
+    "sus2", "sus4", "7sus2", "7sus4", "dim", "aug", "5"];
+
+  function parseChordName(name) {
+    var m = /^\s*([A-G])(#|b)?([^\/]*)/.exec(name || "");
+    if (!m) { return null; }
+    var base = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]];
+    var root = base + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0);
+    root = ((root % 12) + 12) % 12;
+    var suf = (m[3] || "").replace(/\s+/g, "");
+    var map = {
+      "": "", "m": "m", "min": "m", "-": "m", "maj7": "maj7", "M7": "maj7",
+      "maj9": "maj7", "m7": "m7", "min7": "m7", "7": "7", "7sus4": "7sus4",
+      "7sus": "7sus4", "sus4": "sus4", "sus": "sus4", "sus2": "sus2",
+      "6": "6", "m6": "m6", "dim": "dim", "dim7": "dim", "aug": "aug",
+      "5": "5", "add9": "add9", "9": "9", "m9": "m9", "11": "7", "13": "7",
+      "mMaj7": "mMaj7", "mmaj7": "mMaj7", "m7b5": "m7",
+      "7b9": "7", "7#9": "7", "7#5": "7", "7b5": "7", "7alt": "7"
+    };
+    var type;
+    if (map.hasOwnProperty(suf)) { type = map[suf]; }
+    else if (suf.charAt(0) === "m" && suf.indexOf("maj") !== 0) { type = "m"; }
+    else { type = ""; }
+    return { root: root, type: type };
+  }
+
+  function gpReadBend(r) {
+    r.i8(); r.i32();
+    var count = r.i32(), i;
+    if (count < 0 || count > 200) { throw new Error("벤드 정보가 올바르지 않습니다"); }
+    for (i = 0; i < count; i++) { r.skip(9); }
+  }
+  function gpReadBeatEffects(r) {
+    var flags1 = r.u8(), flags2 = r.u8();
+    if (flags1 & 0x20) { r.i8(); }
+    if (flags2 & 0x04) { gpReadBend(r); }
+    if (flags1 & 0x40) { r.i8(); r.i8(); }
+    if (flags2 & 0x02) { r.i8(); }
+  }
+  function gpReadNoteEffects(r) {
+    var flags1 = r.u8(), flags2 = r.u8(), ht;
+    if (flags1 & 0x01) { gpReadBend(r); }
+    if (flags1 & 0x10) { r.skip(5); }
+    if (flags2 & 0x04) { r.i8(); }
+    if (flags2 & 0x08) { r.u8(); }
+    if (flags2 & 0x10) {
+      ht = r.i8();
+      if (ht === 2) { r.skip(3); } else if (ht === 3) { r.skip(1); }
+    }
+    if (flags2 & 0x20) { r.skip(2); }
+  }
+  function gpReadRSEInstrument(r, is51) {
+    r.i32(); r.i32(); r.i32();
+    if (is51) { r.i32(); } else { r.i16(); r.skip(1); }
+  }
+  function gpReadMixTableChange(r, is51) {
+    var vals = [], i, tempo;
+    r.i8();
+    gpReadRSEInstrument(r, is51);
+    if (!is51) { r.skip(1); }
+    for (i = 0; i < 6; i++) { vals.push(r.i8()); }
+    r.intByteSizeString();
+    tempo = r.i32();
+    for (i = 0; i < 6; i++) { if (vals[i] >= 0) { r.i8(); } }
+    if (tempo >= 0) { r.i8(); if (is51) { r.u8(); } }
+    r.i8();
+    r.i8();
+    if (is51) { r.intByteSizeString(); r.intByteSizeString(); }
+  }
+  function gpReadChord(r) {
+    var newFormat = r.u8(), name, parsed, rootPc, typeIdx, ext;
+    if (!newFormat) {
+      name = r.intByteSizeString();
+      var firstFret = r.i32();
+      if (firstFret) { r.skip(24); }
+      parsed = parseChordName(name);
+      return { name: name, root: parsed ? parsed.root : 0, type: parsed ? parsed.type : "" };
+    }
+    r.u8(); r.skip(3);
+    rootPc = r.u8(); typeIdx = r.u8(); ext = r.u8();
+    r.i32(); r.i32(); r.u8();
+    name = r.byteSizeString(22);
+    r.u8(); r.u8(); r.u8();
+    r.i32();
+    r.skip(28);
+    r.u8(); r.skip(15); r.skip(7); r.skip(1); r.skip(7); r.u8();
+    if (!name) {
+      name = NOTE_NAMES[((rootPc % 12) + 12) % 12] +
+        (GP_CHORD_TYPE_SUFFIX[typeIdx] || "") +
+        (ext === 1 ? "9" : ext === 2 ? "11" : ext === 3 ? "13" : "");
+    }
+    parsed = parseChordName(name);
+    return {
+      name: name,
+      root: parsed ? parsed.root : ((rootPc % 12) + 12) % 12,
+      type: parsed ? parsed.type
+            : (GP_CHORD_TYPE_KEYS[typeIdx] !== undefined ? GP_CHORD_TYPE_KEYS[typeIdx] : "")
+    };
+  }
+  function gpReadNote(r, stringNumber) {
+    var flags = r.u8(), type = 1, fret = 0;
+    if (flags & 0x20) { type = r.u8(); }
+    if (flags & 0x10) { r.i8(); }
+    if (flags & 0x20) { fret = r.i8(); }
+    if (flags & 0x80) { r.i8(); r.i8(); }
+    if (flags & 0x01) { r.skip(8); }
+    r.u8();
+    if (flags & 0x08) { gpReadNoteEffects(r); }
+    return { string: stringNumber, fret: fret, type: type };
+  }
+  function gpReadBeat(r, track, is51) {
+    var flags = r.u8(), status = 1, d, beats, tup, chord = null, notes = [];
+    var tuplets = { 3: [3, 2], 5: [5, 4], 6: [6, 4], 7: [7, 4], 9: [9, 8],
+                    10: [10, 8], 11: [11, 8], 12: [12, 8], 13: [13, 8] };
+    if (flags & 0x40) { status = r.u8(); }
+    d = r.i8();
+    if (d < -2 || d > 5) { throw new Error("음표 길이가 올바르지 않습니다"); }
+    beats = 4 / (1 << (d + 2));
+    if (flags & 0x01) { beats *= 1.5; }
+    if (flags & 0x20) {
+      tup = tuplets[r.i32()];
+      if (tup) { beats *= tup[1] / tup[0]; }
+    }
+    if (flags & 0x02) { chord = gpReadChord(r); }
+    if (flags & 0x04) { r.intByteSizeString(); }
+    if (flags & 0x08) { gpReadBeatEffects(r); }
+    if (flags & 0x10) { gpReadMixTableChange(r, is51); }
+    var stringFlags = r.u8(), i, number;
+    for (i = 0; i < track.stringCount; i++) {
+      number = i + 1;
+      if (stringFlags & (1 << (7 - number))) {
+        notes.push(gpReadNote(r, number));
+      }
+    }
+    var flags2 = r.i16();
+    if (flags2 & 0x0800) { r.u8(); }
+    return { status: status, durBeats: beats, chord: chord, notes: notes };
+  }
+
+  function parseGP5(bytes) {
+    var r = new GPReader(bytes);
+    var version = r.byteSizeString(30);
+    if (version.indexOf("CLIPBOARD") === 0) {
+      throw new Error("클립보드 형식 파일은 열 수 없습니다");
+    }
+    var vm = /GUITAR PRO v5\.(\d+)/.exec(version);
+    if (!vm) {
+      throw new Error("GP5 파일이 아닙니다 (" + (version || "형식 불명") + ")");
+    }
+    var is51 = parseInt(vm[1], 10) > 0;
+    var title = r.intByteSizeString();
+    r.intByteSizeString();
+    var artist = r.intByteSizeString();
+    r.intByteSizeString(); r.intByteSizeString(); r.intByteSizeString();
+    r.intByteSizeString(); r.intByteSizeString(); r.intByteSizeString();
+    var noticeCount = r.i32(), i, j;
+    if (noticeCount < 0 || noticeCount > 200) { throw new Error("곡 정보가 올바르지 않습니다"); }
+    for (i = 0; i < noticeCount; i++) { r.intByteSizeString(); }
+    r.i32();
+    for (i = 0; i < 5; i++) { r.i32(); r.intSizeString(); }
+    if (is51) { r.i32(); r.i32(); r.skip(11); }
+    r.skip(4 * 7 + 2);
+    for (i = 0; i < 10; i++) { r.intByteSizeString(); }
+    r.intByteSizeString();
+    var tempo = r.i32();
+    if (is51) { r.u8(); }
+    r.i8(); r.i32();
+    r.skip(64 * 12);
+    r.skip(19 * 2);
+    r.i32();
+    var measureCount = r.i32(), trackCount = r.i32();
+    if (measureCount < 1 || measureCount > 3000 || trackCount < 1 || trackCount > 64) {
+      throw new Error("마디/트랙 수가 올바르지 않습니다");
+    }
+    var headers = [], prevNum = 4, prevDen = 4, flags, num, den, marker;
+    for (i = 0; i < measureCount; i++) {
+      if (i > 0) { r.skip(1); }
+      flags = r.u8();
+      num = prevNum; den = prevDen; marker = "";
+      if (flags & 0x01) { num = r.i8(); }
+      if (flags & 0x02) { den = r.i8(); }
+      if (flags & 0x08) { r.i8(); }
+      if (flags & 0x20) { marker = r.intByteSizeString(); r.skip(4); }
+      if (flags & 0x40) { r.i8(); r.i8(); }
+      if (flags & 0x10) { r.u8(); }
+      if (flags & 0x03) { r.skip(4); }
+      if ((flags & 0x10) === 0) { r.skip(1); }
+      r.u8();
+      if (num < 1 || num > 32 || [1, 2, 4, 8, 16, 32].indexOf(den) < 0) {
+        throw new Error("박자가 올바르지 않습니다");
+      }
+      headers.push({ num: num, den: den, marker: marker });
+      prevNum = num; prevDen = den;
+    }
+    var tracks = [], tFlags, stringCount, tuning, channel, capo, name;
+    for (i = 0; i < trackCount; i++) {
+      if (i === 0 || !is51) { r.skip(1); }
+      tFlags = r.u8();
+      name = r.byteSizeString(40);
+      stringCount = r.i32();
+      if (stringCount < 1 || stringCount > 7) { throw new Error("트랙 줄 수가 올바르지 않습니다"); }
+      tuning = [];
+      for (j = 0; j < 7; j++) {
+        var tv = r.i32();
+        if (j < stringCount) { tuning.push(tv); }
+      }
+      r.i32();
+      channel = r.i32(); r.i32();
+      r.i32();
+      capo = r.i32();
+      r.skip(4);
+      r.i16();
+      r.u8(); r.u8(); r.u8();
+      r.i32(); r.i32(); r.i32();
+      r.skip(12);
+      gpReadRSEInstrument(r, is51);
+      if (is51) { r.skip(4); r.intByteSizeString(); r.intByteSizeString(); }
+      tracks.push({
+        name: name, stringCount: stringCount, tuning: tuning, capo: capo,
+        isPercussion: !!(tFlags & 0x01) || channel - 1 === 9
+      });
+    }
+    r.skip(is51 ? 1 : 2);
+    var guitarIdx = -1;
+    for (i = 0; i < tracks.length; i++) {
+      if (!tracks[i].isPercussion && tracks[i].stringCount >= 6) { guitarIdx = i; break; }
+    }
+    if (guitarIdx < 0) {
+      for (i = 0; i < tracks.length; i++) {
+        if (!tracks[i].isPercussion) { guitarIdx = i; break; }
+      }
+    }
+    if (guitarIdx < 0) { guitarIdx = 0; }
+    var bars = [], mi, ti, voice, beatCount, pos, beat, k;
+    for (mi = 0; mi < measureCount; mi++) {
+      bars.push({ notes: [], chords: [] });
+    }
+    for (mi = 0; mi < measureCount; mi++) {
+      for (ti = 0; ti < trackCount; ti++) {
+        for (voice = 0; voice < 2; voice++) {
+          beatCount = r.i32();
+          if (beatCount < 0 || beatCount > 2048) { throw new Error("비트 수가 올바르지 않습니다"); }
+          pos = 0;
+          for (k = 0; k < beatCount; k++) {
+            beat = gpReadBeat(r, tracks[ti], is51);
+            if (beat.chord && beat.chord.name) {
+              bars[mi].chords.push({
+                name: beat.chord.name, root: beat.chord.root,
+                type: beat.chord.type, startBeat: pos
+              });
+            }
+            if (ti === guitarIdx && beat.status !== 0) {
+              for (j = 0; j < beat.notes.length; j++) {
+                bars[mi].notes.push({
+                  string: beat.notes[j].string, fret: beat.notes[j].fret,
+                  type: beat.notes[j].type, startBeat: pos,
+                  durBeats: beat.durBeats, voice: voice
+                });
+              }
+            }
+            if (beat.status !== 0) { pos += beat.durBeats; }
+          }
+        }
+        r.u8();
+      }
+    }
+    return {
+      title: title, artist: artist, tempo: tempo, version: version,
+      measureCount: measureCount, trackCount: trackCount,
+      headers: headers, tracks: tracks, guitarIdx: guitarIdx, bars: bars
+    };
+  }
+
+  function inspectGPZip(bytes) {
+    if (!bytes || bytes.length < 4 || bytes[0] !== 0x50 || bytes[1] !== 0x4b) {
+      return null;
+    }
+    function u16(o) { return bytes[o] | (bytes[o + 1] << 8); }
+    function u32(o) {
+      return (bytes[o] | (bytes[o + 1] << 8) | (bytes[o + 2] << 16) |
+        (bytes[o + 3] << 24)) >>> 0;
+    }
+    var eocd = -1, i;
+    for (i = bytes.length - 22; i >= Math.max(0, bytes.length - 66000); i--) {
+      if (bytes[i] === 0x50 && bytes[i + 1] === 0x4b &&
+          bytes[i + 2] === 0x05 && bytes[i + 3] === 0x06) { eocd = i; break; }
+    }
+    if (eocd < 0) { return { entries: [], scoreText: null }; }
+    var count = u16(eocd + 10), pos = u32(eocd + 16);
+    var entries = [], scoreText = null;
+    for (i = 0; i < count && pos + 46 <= bytes.length; i++) {
+      if (bytes[pos] !== 0x50 || bytes[pos + 1] !== 0x4b) { break; }
+      var method = u16(pos + 10), compSize = u32(pos + 20);
+      var nameLen = u16(pos + 28), extraLen = u16(pos + 30), commentLen = u16(pos + 32);
+      var localOffset = u32(pos + 42);
+      var name = gpDecodeString(bytes.subarray(pos + 46, pos + 46 + nameLen));
+      entries.push(name);
+      if (/(^|\/)score\.gpif$/.test(name) && method === 0 &&
+          localOffset + 30 <= bytes.length) {
+        var dataStart = localOffset + 30 + u16(localOffset + 26) + u16(localOffset + 28);
+        if (dataStart + compSize <= bytes.length) {
+          scoreText = gpDecodeString(bytes.subarray(dataStart, dataStart + compSize));
+        }
+      }
+      pos += 46 + nameLen + extraLen + commentLen;
+    }
+    return { entries: entries, scoreText: scoreText };
+  }
+  /*GP-PARSER-END*/
+
   /* ---------- 상태 ---------- */
   var sectionKey = "A";
   var bpm = 60;
   var shift = 0;
   var autoTempo = false;
   var parts = { drums: true, bass: true, organ: true, metro: false };
+
+  /* 불러온 기타프로 곡 (null이면 기본 Europa 샘플) */
+  var loadedSong = null;
+  var loadedBars = [];
+  var loadedSheetCells = [];
+  var savedDefaultBpm = null;
+  var nowLabelText = "지금 코드";
 
   var playing = false;
   var countingIn = false;
@@ -339,10 +864,21 @@
   }
 
   function midiFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
-  function shiftedRoot(root) { return ((root + shift) % 12 + 12) % 12; }
+  function shiftedRoot(root) {
+    var sh = loadedSong ? 0 : shift;
+    return ((root + sh) % 12 + 12) % 12;
+  }
   function chordName(s) {
+    if (s.name) { return s.name; }
     return NOTE_NAMES[shiftedRoot(s.root)] + CHORD_TYPES[s.type].suffix;
   }
+  function escHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function playBars() {
+    return loadedSong ? loadedBars : SECTIONS[sectionKey].bars;
+  }
+  function barBeats(bar) { return bar.beatsPerBar || 4; }
 
   function playClick(time, accent, gainVal) {
     var osc = ctx.createOscillator();
@@ -413,8 +949,28 @@
       playBassNote(root + 7, time + beatSec * 2, beatSec * 0.95, 0.30);
       playBassNote(root + 12, time + beatSec * 3, beatSec * 0.9, 0.24);
     } else {
-      playBassNote(root, time, beatSec * 1.9, 0.42);
+      playBassNote(root, time, beatSec * Math.min(1.9, s.beats * 0.95), 0.42);
     }
+  }
+
+  function playPluck(midi, time, durSec) {
+    var osc = ctx.createOscillator();
+    var osc2 = ctx.createOscillator();
+    var g = ctx.createGain();
+    var g2 = ctx.createGain();
+    var filter = ctx.createBiquadFilter();
+    var dur = Math.max(0.12, Math.min(durSec * 1.4, 1.6));
+    filter.type = "lowpass"; filter.frequency.value = 2600;
+    osc.type = "triangle"; osc.frequency.value = midiFreq(midi);
+    osc2.type = "sine"; osc2.frequency.value = midiFreq(midi + 12);
+    g.gain.setValueAtTime(0.0001, time);
+    g.gain.exponentialRampToValueAtTime(0.34, time + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+    g2.gain.value = 0.18;
+    osc.connect(g); osc2.connect(g2); g2.connect(g);
+    g.connect(filter); filter.connect(sessionGain);
+    osc.start(time); osc.stop(time + dur + 0.05);
+    osc2.start(time); osc2.stop(time + dur + 0.05);
   }
 
   function playKick(time) {
@@ -442,11 +998,12 @@
   }
 
   function scheduleStep(barIdx, step, time) {
-    var bars = SECTIONS[sectionKey].bars;
+    var bars = playBars();
     var bar = bars[barIdx];
     var beat = Math.floor(step / 2);
     var beatSec = 60 / bpm;
-    var i, s;
+    var stepStart = step / 2, stepEnd = (step + 1) / 2;
+    var i, s, n, t;
 
     if (step % 2 === 0) {
       uiQueue.push({ time: time, type: "beat", bar: barIdx, beat: beat });
@@ -458,37 +1015,57 @@
 
     for (i = 0; i < bar.segs.length; i++) {
       s = bar.segs[i];
-      if (s.startBeat * 2 === step) {
-        if (parts.organ) { playOrgan(s, time, beatSec * s.beats); }
-        if (parts.bass) { playBass(s, time, beatSec); }
+      if (s.startBeat >= stepStart && s.startBeat < stepEnd) {
+        t = time + (s.startBeat - stepStart) * beatSec;
+        if (parts.organ) { playOrgan(s, t, beatSec * s.beats); }
+        if (parts.bass) { playBass(s, t, beatSec); }
+      }
+    }
+
+    if (loadedSong && !loadedSong.hasChords && parts.organ && bar.notes) {
+      for (i = 0; i < bar.notes.length; i++) {
+        n = bar.notes[i];
+        if (n.type === 1 && n.startBeat >= stepStart && n.startBeat < stepEnd) {
+          t = time + (n.startBeat - stepStart) * beatSec;
+          playPluck(n.midi, t, n.durBeats * beatSec);
+        }
       }
     }
 
     if (parts.drums) {
-      if (step === 0 || step === 4) { playKick(time); }
-      if (step === 7) { playKick(time); }
-      if (step === 2 || step === 6) {
-        playNoise(time, "bandpass", 1800, 0.16, 0.30);
+      if (barBeats(bar) === 4) {
+        if (step === 0 || step === 4) { playKick(time); }
+        if (step === 7) { playKick(time); }
+        if (step === 2 || step === 6) {
+          playNoise(time, "bandpass", 1800, 0.16, 0.30);
+        }
+      } else {
+        if (step === 0) { playKick(time); }
+        if (step === 2 || step === 6) {
+          playNoise(time, "bandpass", 1800, 0.16, 0.30);
+        }
       }
       playNoise(time, "highpass", 7000, 0.05, step % 2 === 0 ? 0.05 : 0.10);
     }
   }
 
   function schedulerTick() {
-    var bars = SECTIONS[sectionKey].bars;
+    var bars = playBars();
     while (nextStepTime < ctx.currentTime + 0.15) {
       scheduleStep(schedBar, schedStep, nextStepTime);
       var stepDur = 60 / bpm / 2;
+      var stepsInBar = Math.max(1, Math.round(barBeats(bars[schedBar]) * 2));
       nextStepTime += stepDur;
       schedStep += 1;
-      if (schedStep > 7) {
+      if (schedStep >= stepsInBar) {
         schedStep = 0;
         schedBar += 1;
         if (schedBar >= bars.length) {
           schedBar = 0;
           firstLoop = false;
-          if (autoTempo && bpm < 75) {
-            bpm = Math.min(75, bpm + 2);
+          var cap = loadedSong ? loadedSong.tempo : 75;
+          if (autoTempo && bpm < cap) {
+            bpm = Math.min(cap, bpm + 2);
             syncTempoUI();
           }
         }
@@ -502,9 +1079,16 @@
       nextLine = el("nextLine"), statusText = el("statusText"),
       stripEl = el("strip"), stripTitle = el("stripTitle"),
       playBtn = el("playBtn"), bpmText = el("bpmText"), bpmRange = el("bpmRange"),
-      timeText = el("timeText"), loopText = el("loopText"), autoBtn = el("autoBtn");
+      timeText = el("timeText"), loopText = el("loopText"), autoBtn = el("autoBtn"),
+      sheetPosEl = el("sheetPos"), sheetStatusEl = el("sheetStatus"),
+      sheetSectionsEl = el("sheetSections"), diagramGridEl = el("diagramGrid"),
+      songSubEl = el("songSub"), fileStatusEl = el("fileStatus"),
+      sheetTitleEl = el("sheetTitleText"), sheetNoteEl = el("sheetNote"),
+      stripNoteEl = el("stripNote");
   var dots = [el("dot0"), el("dot1"), el("dot2"), el("dot3")];
   var chipEls = [];
+  var viewMode = "practice";
+  var sheetCells = { "A": [], "B": [], "OUT": [] };
 
   function segAtBeat(bar, beat) {
     var i, s;
@@ -516,16 +1100,37 @@
   }
 
   function nextSeg(barIdx, beat) {
-    var bars = SECTIONS[sectionKey].bars;
+    var bars = playBars();
     var bar = bars[barIdx];
+    if (!bar.segs.length) { return null; }
     var cur = segAtBeat(bar, beat);
     var idx = bar.segs.indexOf(cur);
     if (idx < bar.segs.length - 1) { return bar.segs[idx + 1]; }
     var nextBar = bars[(barIdx + 1) % bars.length];
-    return nextBar.segs[0];
+    return nextBar.segs.length ? nextBar.segs[0] : null;
   }
 
   function renderStrip() {
+    if (loadedSong) {
+      stripTitle.innerHTML = "마디 진행 (" + loadedBars.length + "마디)";
+      stripNoteEl.innerHTML = escHtml(loadedSong.trackName) + " 트랙 &middot; 전체 곡을 반복합니다.";
+      stripEl.innerHTML = "";
+      chipEls = [];
+      var li, lchip, lnames, lj;
+      for (li = 0; li < loadedBars.length; li++) {
+        lnames = [];
+        for (lj = 0; lj < loadedBars[li].chordNames.length; lj++) {
+          lnames.push(escHtml(loadedBars[li].chordNames[lj].name));
+        }
+        lchip = document.createElement("span");
+        lchip.className = "chip" + (li === curBar ? " cur" : "");
+        lchip.innerHTML = (li + 1) + (lnames.length ? " " + lnames.join(" &middot; ") : "");
+        stripEl.appendChild(lchip);
+        chipEls.push(lchip);
+      }
+      return;
+    }
+    stripNoteEl.innerHTML = "전체 구성은 A 테마 + B 코러스 + B 코러스 + A 테마 + 아웃트로입니다.";
     var bars = SECTIONS[sectionKey].bars;
     stripTitle.innerHTML = SECTIONS[sectionKey].name + " 코드 진행 (" + bars.length + "마디)";
     stripEl.innerHTML = "";
@@ -543,22 +1148,268 @@
   }
 
   function renderStage() {
-    var bars = SECTIONS[sectionKey].bars;
+    var bars = playBars();
+    if (curBar >= bars.length) { curBar = 0; }
     var bar = bars[curBar];
     var beat = curBeat < 0 ? 0 : curBeat;
-    var cur = segAtBeat(bar, beat);
-    var nxt = nextSeg(curBar, beat);
-    if (sectionKey === "ALL") {
-      posText.innerHTML = "전체 " + (curBar + 1) + " / " + bars.length + " 마디 &middot; " +
-        bar.label + " " + bar.num + "/" + bar.total;
+    if (loadedSong) {
+      posText.innerHTML = (bar.marker ? escHtml(bar.marker) + " &middot; " : "") +
+        bar.num + " / " + bar.total + " 마디";
+      if (bar.segs.length) {
+        nowChord.innerHTML = escHtml(chordName(segAtBeat(bar, beat)));
+        var lnxt = nextSeg(curBar, beat);
+        nextLine.innerHTML = lnxt ? "다음 코드 <b>" + escHtml(chordName(lnxt)) + "</b>" : "";
+      } else {
+        var noteName = "—", ni;
+        if (bar.notes) {
+          for (ni = 0; ni < bar.notes.length; ni++) {
+            if (bar.notes[ni].type === 1 &&
+                Math.floor(bar.notes[ni].startBeat) === beat) {
+              noteName = NOTE_NAMES[((bar.notes[ni].midi % 12) + 12) % 12];
+              break;
+            }
+          }
+        }
+        nowChord.innerHTML = noteName;
+        nextLine.innerHTML = "다음 마디 <b>" +
+          bars[(curBar + 1) % bars.length].num + "마디</b>";
+      }
     } else {
-      posText.innerHTML = bar.label + " &middot; " + bar.num + " / " + bar.total + " 마디";
+      var cur = segAtBeat(bar, beat);
+      var nxt = nextSeg(curBar, beat);
+      if (sectionKey === "ALL") {
+        posText.innerHTML = "전체 " + (curBar + 1) + " / " + bars.length + " 마디 &middot; " +
+          bar.label + " " + bar.num + "/" + bar.total;
+      } else {
+        posText.innerHTML = bar.label + " &middot; " + bar.num + " / " + bar.total + " 마디";
+      }
+      nowChord.innerHTML = chordName(cur);
+      nextLine.innerHTML = "다음 코드 <b>" + chordName(nxt) + "</b>";
     }
-    nowChord.innerHTML = chordName(cur);
-    nextLine.innerHTML = "다음 코드 <b>" + chordName(nxt) + "</b>";
     var i;
     for (i = 0; i < chipEls.length; i++) {
       chipEls[i].className = "chip" + (i === curBar ? " cur" : "");
+    }
+    syncSheetStatus();
+    highlightSheet();
+  }
+
+  /* ---------- 코드 악보 ---------- */
+  var SHEET_ORDER = [
+    { key: "A",   title: "A 테마",   note: "12마디" },
+    { key: "B",   title: "B 코러스", note: "6마디 · 전체 구성에서는 두 번 반복" },
+    { key: "OUT", title: "아웃트로", note: "8마디" }
+  ];
+
+  function tabTextForBar(bar) {
+    var stringCount = loadedSong.stringCount;
+    var colsPerBeat = 4;
+    var width = Math.max(8, Math.round(barBeats(bar) * colsPerBeat));
+    var rows = [], i, j, col, text;
+    for (i = 0; i < stringCount; i++) {
+      var label = NOTE_NAMES[((loadedSong.tuning[i] % 12) + 12) % 12];
+      var row = [];
+      for (j = 0; j < width; j++) { row.push("-"); }
+      rows.push({ label: label, chars: row });
+    }
+    var notes = (bar.notes || []).slice();
+    notes.sort(function (a, b) { return a.startBeat - b.startBeat; });
+    for (i = 0; i < notes.length; i++) {
+      var n = notes[i];
+      if (n.string < 1 || n.string > stringCount) { continue; }
+      col = Math.round(n.startBeat * colsPerBeat);
+      text = n.type === 3 ? "x" : String(n.fret);
+      for (j = 0; j < text.length; j++) {
+        if (col + j < width) { rows[n.string - 1].chars[col + j] = text.charAt(j); }
+      }
+    }
+    var lines = [];
+    for (i = 0; i < rows.length; i++) {
+      var lab = rows[i].label;
+      while (lab.length < 2) { lab += " "; }
+      lines.push(lab + "|" + rows[i].chars.join("") + "|");
+    }
+    return lines.join("\n");
+  }
+
+  function buildTabSheet() {
+    sheetSectionsEl.innerHTML = "";
+    loadedSheetCells = [];
+    var gridEl = document.createElement("div");
+    gridEl.className = "sheet-grid";
+    var i, j, cell, names;
+    for (i = 0; i < loadedBars.length; i++) {
+      names = [];
+      for (j = 0; j < loadedBars[i].chordNames.length; j++) {
+        names.push(escHtml(loadedBars[i].chordNames[j].name));
+      }
+      cell = document.createElement("div");
+      cell.className = "sheet-cell tab-cell";
+      cell.innerHTML =
+        '<div class="bar-no">' + (i + 1) + "마디" +
+          (loadedBars[i].marker ? " &middot; " + escHtml(loadedBars[i].marker) : "") + "</div>" +
+        '<div class="tab-chords">' + names.join(" &middot; ") + "</div>" +
+        '<pre class="tab"></pre>';
+      cell.getElementsByTagName("pre")[0].appendChild(
+        document.createTextNode(tabTextForBar(loadedBars[i])));
+      gridEl.appendChild(cell);
+      loadedSheetCells.push(cell);
+    }
+    sheetSectionsEl.appendChild(gridEl);
+  }
+
+  function buildSheet() {
+    if (loadedSong) { buildTabSheet(); return; }
+    sheetSectionsEl.innerHTML = "";
+    sheetCells = { "A": [], "B": [], "OUT": [] };
+    var si, i, j, sec, bars, secEl, titleEl, gridEl, cell, names, html;
+    for (si = 0; si < SHEET_ORDER.length; si++) {
+      sec = SHEET_ORDER[si];
+      bars = SECTIONS[sec.key].bars;
+      secEl = document.createElement("div");
+      secEl.className = "sheet-sec";
+      titleEl = document.createElement("div");
+      titleEl.className = "sheet-sec-title";
+      titleEl.innerHTML = sec.title + "<span>" + sec.note + "</span>";
+      secEl.appendChild(titleEl);
+      gridEl = document.createElement("div");
+      gridEl.className = "sheet-grid";
+      for (i = 0; i < bars.length; i++) {
+        names = [];
+        for (j = 0; j < bars[i].segs.length; j++) {
+          names.push(chordName(bars[i].segs[j]));
+        }
+        if (names.length > 1) {
+          html = '<div class="bar-no">' + (i + 1) + '마디</div>' +
+            '<div class="ch two"><div>' + names[0] + '</div><div>' + names[1] + '</div></div>' +
+            '<div class="beats">2박 + 2박</div>';
+        } else {
+          html = '<div class="bar-no">' + (i + 1) + '마디</div>' +
+            '<div class="ch">' + names[0] + '</div>';
+        }
+        cell = document.createElement("div");
+        cell.className = "sheet-cell";
+        cell.innerHTML = html;
+        gridEl.appendChild(cell);
+        sheetCells[sec.key].push(cell);
+      }
+      secEl.appendChild(gridEl);
+      sheetSectionsEl.appendChild(secEl);
+    }
+  }
+
+  function sheetTarget() {
+    var i = curBar;
+    if (sectionKey === "A" || sectionKey === "B" || sectionKey === "OUT") {
+      return { key: sectionKey, idx: i };
+    }
+    /* 전체: A 12 + B 6 + B 6 + A 12 + 아웃트로 8 */
+    if (i < 12) { return { key: "A", idx: i }; }
+    if (i < 18) { return { key: "B", idx: i - 12 }; }
+    if (i < 24) { return { key: "B", idx: i - 18 }; }
+    if (i < 36) { return { key: "A", idx: i - 24 }; }
+    return { key: "OUT", idx: i - 36 };
+  }
+
+  function highlightSheet() {
+    if (loadedSong) {
+      var li;
+      for (li = 0; li < loadedSheetCells.length; li++) {
+        loadedSheetCells[li].className =
+          "sheet-cell tab-cell" + (playing && !countingIn && li === curBar ? " cur" : "");
+      }
+      return;
+    }
+    var keys = ["A", "B", "OUT"], ki, i, t;
+    for (ki = 0; ki < keys.length; ki++) {
+      for (i = 0; i < sheetCells[keys[ki]].length; i++) {
+        sheetCells[keys[ki]][i].className = "sheet-cell";
+      }
+    }
+    if (!playing || countingIn) { return; }
+    t = sheetTarget();
+    if (sheetCells[t.key][t.idx]) {
+      sheetCells[t.key][t.idx].className = "sheet-cell cur";
+    }
+  }
+
+  function syncSheetStatus() {
+    sheetPosEl.innerHTML = posText.innerHTML +
+      " &middot; " + nowLabelText + " <b>" + nowChord.innerHTML + "</b>";
+    sheetStatusEl.innerHTML = statusText.innerHTML;
+  }
+
+  /* ---------- 코드 운지 그림 (원곡 Cm 기준) ---------- */
+  /* frets: 6번줄부터 1번줄까지, -1은 x(치지 않음), 0은 개방현 */
+  var DIAGRAMS = [
+    { name: "Bb7sus4", frets: [-1, 1, 3, 1, 4, 1], base: 1, barre: { fret: 1, from: 1, to: 5 } },
+    { name: "Bb7",     frets: [-1, 1, 3, 1, 3, 1], base: 1, barre: { fret: 1, from: 1, to: 5 } },
+    { name: "Ebmaj7",  frets: [-1, -1, 1, 3, 3, 3], base: 1, barre: null },
+    { name: "Abmaj7",  frets: [-1, -1, 6, 5, 4, 3], base: 3, barre: null },
+    { name: "G7sus4",  frets: [3, 3, 0, 0, 1, 1],   base: 1, barre: null },
+    { name: "G7",      frets: [3, 2, 0, 0, 0, 1],   base: 1, barre: null },
+    { name: "Cm",      frets: [-1, 3, 5, 5, 4, 3], base: 3, barre: { fret: 3, from: 1, to: 5 } },
+    { name: "Cmaj7",   frets: [-1, 3, 2, 0, 0, 0], base: 1, barre: null },
+    { name: "Fm7",     frets: [1, 3, 1, 1, 1, 1],  base: 1, barre: { fret: 1, from: 0, to: 5 } },
+    { name: "Cm7",     frets: [-1, 3, 5, 3, 4, 3], base: 3, barre: { fret: 3, from: 1, to: 5 } }
+  ];
+
+  function diagramSVG(d) {
+    var top = 22, rowH = 13, i, x, y, f;
+    function stringX(i2) { return 20 + i2 * 8; }
+    function fretY(fret) { return top + (fret - d.base) * rowH + rowH / 2; }
+    var s = '<svg viewBox="0 0 72 84" width="86" height="100" role="img" aria-label="' + d.name + ' 운지">';
+    if (d.base > 1) {
+      s += '<text x="1" y="' + (top + 11) + '" font-size="10" fill="#9d968a">' + d.base + 'fr</text>';
+    }
+    for (i = 0; i < 6; i++) {
+      x = stringX(i);
+      s += '<line x1="' + x + '" y1="' + top + '" x2="' + x + '" y2="' + (top + rowH * 4) +
+        '" stroke="#6b7280" stroke-width="1"/>';
+    }
+    for (i = 0; i <= 4; i++) {
+      y = top + i * rowH;
+      s += '<line x1="' + stringX(0) + '" y1="' + y + '" x2="' + stringX(5) + '" y2="' + y +
+        '" stroke="#6b7280" stroke-width="1"/>';
+    }
+    if (d.base === 1) {
+      s += '<rect x="' + (stringX(0) - 1) + '" y="' + (top - 3) + '" width="' +
+        (stringX(5) - stringX(0) + 2) + '" height="4" fill="#d8d2c6"/>';
+    }
+    if (d.barre) {
+      s += '<rect x="' + (stringX(d.barre.from) - 5) + '" y="' + (fretY(d.barre.fret) - 5) +
+        '" width="' + ((d.barre.to - d.barre.from) * 8 + 10) + '" height="10" rx="5" fill="#f2b33d"/>';
+    }
+    for (i = 0; i < 6; i++) {
+      f = d.frets[i];
+      x = stringX(i);
+      if (f < 0) {
+        s += '<text x="' + x + '" y="15" font-size="12" fill="#b6aea0" text-anchor="middle">x</text>';
+      } else if (f === 0) {
+        s += '<circle cx="' + x + '" cy="11" r="4" fill="none" stroke="#d8d2c6" stroke-width="1.5"/>';
+      } else if (!(d.barre && d.barre.fret === f && i >= d.barre.from && i <= d.barre.to)) {
+        s += '<circle cx="' + x + '" cy="' + fretY(f) + '" r="5" fill="#f2b33d"/>';
+      }
+    }
+    s += "</svg>";
+    return s;
+  }
+
+  function buildDiagrams() {
+    diagramGridEl.innerHTML = "";
+    var i, j, d, div, fing;
+    for (i = 0; i < DIAGRAMS.length; i++) {
+      d = DIAGRAMS[i];
+      fing = "";
+      for (j = 0; j < d.frets.length; j++) {
+        fing += d.frets[j] < 0 ? "x" : d.frets[j];
+      }
+      div = document.createElement("div");
+      div.className = "diagram";
+      div.innerHTML = '<div class="d-name">' + d.name + "</div>" +
+        diagramSVG(d) +
+        '<div class="d-fing">' + fing + "</div>";
+      diagramGridEl.appendChild(div);
     }
   }
 
@@ -582,7 +1433,7 @@
   }
 
   function setBpm(v) {
-    bpm = Math.max(45, Math.min(90, Math.round(v)));
+    bpm = Math.max(40, Math.min(200, Math.round(v)));
     syncTempoUI();
   }
 
@@ -653,7 +1504,7 @@
     curBar = 0; curBeat = -1;
     playBtn.innerHTML = "&#9654; 재생";
     playBtn.className = "play";
-    nowLabel.innerHTML = "지금 코드";
+    nowLabel.innerHTML = nowLabelText;
     nowChord.className = "now-chord";
     statusText.innerHTML = "정지했습니다. 재생을 누르면 처음부터 카운트인 뒤 시작합니다";
     renderStage();
@@ -672,9 +1523,9 @@
       } else if (ev.type === "beat") {
         if (countingIn) {
           countingIn = false;
-          nowLabel.innerHTML = "지금 코드";
+          nowLabel.innerHTML = nowLabelText;
           nowChord.className = "now-chord";
-          statusText.innerHTML = SECTIONS[sectionKey].name + " 반복 중";
+          statusText.innerHTML = loadedSong ? escHtml(loadedSong.title) + " 반복 중" : SECTIONS[sectionKey].name + " 반복 중";
         }
         curBar = ev.bar;
         curBeat = ev.beat;
@@ -685,9 +1536,195 @@
         loopText.innerHTML = completedLoops + "회";
       }
     }
+    syncSheetStatus();
     if (playing && musicalStartTime !== null && now > musicalStartTime) {
       timeText.innerHTML = fmtTime(practiceBaseMs + (now - musicalStartTime) * 1000);
     }
+  }
+
+  /* ---------- 기타프로 곡 적용 ---------- */
+  function setFileStatus(msg, isError) {
+    fileStatusEl.textContent = msg;
+    fileStatusEl.className = "file-status" + (isError ? " error" : "");
+  }
+
+  function buildLoadedBars(song) {
+    var track = song.tracks[song.guitarIdx];
+    var bars = [], i, j, hasChords = false, noteCount = 0;
+    var lastChord = null, lastFret = {};
+    for (i = 0; i < song.measureCount; i++) {
+      if (song.bars[i].chords.length) { hasChords = true; }
+      noteCount += song.bars[i].notes.length;
+    }
+    for (i = 0; i < song.measureCount; i++) {
+      var header = song.headers[i];
+      var beatsPerBar = header.num * 4 / header.den;
+      var chords = song.bars[i].chords.slice();
+      chords.sort(function (a, b) { return a.startBeat - b.startBeat; });
+      var dedup = [];
+      for (j = 0; j < chords.length; j++) {
+        var prev = dedup[dedup.length - 1];
+        if (!prev || prev.startBeat !== chords[j].startBeat || prev.name !== chords[j].name) {
+          dedup.push(chords[j]);
+        }
+      }
+      chords = dedup;
+      var segs = [];
+      if (hasChords) {
+        if (chords.length && chords[0].startBeat > 0 && lastChord) {
+          segs.push({ name: lastChord.name, root: lastChord.root, type: lastChord.type,
+                      startBeat: 0, beats: Math.min(chords[0].startBeat, beatsPerBar) });
+        } else if (!chords.length && lastChord) {
+          segs.push({ name: lastChord.name, root: lastChord.root, type: lastChord.type,
+                      startBeat: 0, beats: beatsPerBar });
+        }
+        for (j = 0; j < chords.length; j++) {
+          var endBeat = j + 1 < chords.length ? chords[j + 1].startBeat : beatsPerBar;
+          if (endBeat > chords[j].startBeat) {
+            segs.push({ name: chords[j].name, root: chords[j].root, type: chords[j].type,
+                        startBeat: chords[j].startBeat, beats: endBeat - chords[j].startBeat });
+          }
+          lastChord = chords[j];
+        }
+      }
+      var notes = [];
+      for (j = 0; j < song.bars[i].notes.length; j++) {
+        var n = song.bars[i].notes[j];
+        var fret = n.fret;
+        if (n.type === 2 && lastFret[n.string] !== undefined) {
+          fret = lastFret[n.string];
+        }
+        if (n.type === 1) { lastFret[n.string] = n.fret; }
+        notes.push({
+          string: n.string, fret: fret, type: n.type,
+          startBeat: n.startBeat, durBeats: n.durBeats,
+          midi: track.tuning[n.string - 1] + fret + (track.capo || 0)
+        });
+      }
+      bars.push({
+        label: "", num: i + 1, total: song.measureCount,
+        beatsPerBar: beatsPerBar, marker: header.marker,
+        segs: segs, chordNames: chords, notes: notes
+      });
+    }
+    return { bars: bars, hasChords: hasChords, noteCount: noteCount, track: track };
+  }
+
+  function applyLoadedSong(song, sourceLabel) {
+    var built = buildLoadedBars(song);
+    if (!built.hasChords && built.noteCount === 0) {
+      throw new Error("연주할 코드나 음표가 없습니다");
+    }
+    if (playing) { stopPlay(); }
+    if (!loadedSong) { savedDefaultBpm = bpm; }
+    loadedSong = {
+      title: song.title || sourceLabel || "제목 없음",
+      artist: song.artist || "",
+      tempo: song.tempo >= 40 && song.tempo <= 200 ? song.tempo : 120,
+      hasChords: built.hasChords,
+      trackName: built.track.name || "기타",
+      stringCount: built.track.stringCount,
+      tuning: built.track.tuning
+    };
+    loadedBars = built.bars;
+    nowLabelText = built.hasChords ? "지금 코드" : "지금 음";
+    nowLabel.innerHTML = nowLabelText;
+    curBar = 0; curBeat = -1;
+    setBpm(loadedSong.tempo);
+    songSubEl.innerHTML = escHtml(
+      (loadedSong.artist ? loadedSong.artist + " · " : "") + loadedSong.title);
+    document.title = loadedSong.title + " · 기타 연습 앱";
+    el("sectionPanel").style.display = "none";
+    el("keyPanel").style.display = "none";
+    el("diagramPanel").style.display = "none";
+    el("scalePanel").style.display = "none";
+    el("resetSongBtn").style.display = "";
+    el("organBtn").innerHTML = built.hasChords ? "오르간" : "음표";
+    el("autoNote").innerHTML = "켜면 한 바퀴 돌 때마다 2 BPM씩 올라가 곡 템포 " +
+      loadedSong.tempo + " BPM까지 갑니다.";
+    sheetTitleEl.innerHTML = "타브 악보";
+    sheetNoteEl.innerHTML = "재생하면 지금 연주 중인 마디가 노랗게 표시됩니다. " +
+      "반복 기호는 건너뛰고 처음부터 끝까지 연주한 뒤 다시 반복합니다.";
+    renderStrip();
+    buildSheet();
+    renderStage();
+    renderDots();
+    setFileStatus("불러왔습니다: " + loadedSong.title +
+      (loadedSong.artist ? " — " + loadedSong.artist : "") +
+      " · " + loadedBars.length + "마디 · " + loadedSong.trackName +
+      " 트랙 · 템포 " + loadedSong.tempo + " BPM. " +
+      (built.hasChords ? "코드 반주로 재생합니다."
+                       : "코드 정보가 없어 첫 기타 트랙 음을 재생합니다."), false);
+  }
+
+  function resetToDefault(msg, isError) {
+    if (playing) { stopPlay(); }
+    loadedSong = null;
+    loadedBars = [];
+    loadedSheetCells = [];
+    nowLabelText = "지금 코드";
+    nowLabel.innerHTML = nowLabelText;
+    curBar = 0; curBeat = -1;
+    if (savedDefaultBpm !== null) { setBpm(savedDefaultBpm); savedDefaultBpm = null; }
+    songSubEl.innerHTML = "Santana &middot; Europa (기본 샘플)";
+    document.title = "기타 연습 앱";
+    el("sectionPanel").style.display = "";
+    el("keyPanel").style.display = "";
+    el("diagramPanel").style.display = "";
+    el("scalePanel").style.display = "";
+    el("resetSongBtn").style.display = "none";
+    el("organBtn").innerHTML = "오르간";
+    el("autoNote").innerHTML = "켜면 한 바퀴 돌 때마다 2 BPM씩 올라가 최대 75 BPM까지 갑니다.";
+    sheetTitleEl.innerHTML = "코드 악보";
+    sheetNoteEl.innerHTML = "재생하면 지금 연주 중인 마디가 노랗게 표시됩니다. " +
+      "위에서 키를 바꾸면 악보의 코드 이름도 함께 바뀝니다.";
+    renderStrip();
+    buildSheet();
+    renderStage();
+    renderDots();
+    if (msg) { setFileStatus(msg, isError); }
+  }
+
+  function loadSongFromBytes(bytes, sourceLabel) {
+    var zip = inspectGPZip(bytes);
+    if (zip) {
+      var title = "";
+      if (zip.scoreText) {
+        var tm = /<Title>(?:<!\[CDATA\[)?([^<\]]*)/.exec(zip.scoreText);
+        if (tm) { title = tm[1]; }
+      }
+      resetToDefault((title ? "'" + title + "' " : "") +
+        "GPX/GP 형식 파일은 이 앱에서 아직 열 수 없습니다. " +
+        "Guitar Pro에서 GP5 형식으로 저장한 파일을 열어 주세요. " +
+        "기본 Europa 샘플로 돌아갑니다.", true);
+      return;
+    }
+    try {
+      var song = parseGP5(bytes);
+      applyLoadedSong(song, sourceLabel);
+    } catch (e) {
+      resetToDefault("파일을 읽지 못했습니다: " + e.message +
+        ". 기본 Europa 샘플로 돌아갑니다.", true);
+    }
+  }
+
+  function tryAutoLoadSong() {
+    if (typeof fetch !== "function") { return; }
+    var names = ["song.gp5", "song.gpx", "song.gp"];
+    var idx = 0;
+    function next() {
+      if (idx >= names.length) { return; }
+      var name = names[idx++];
+      fetch(name, { cache: "no-store" }).then(function (res) {
+        if (!res.ok) { next(); return null; }
+        return res.arrayBuffer();
+      }).then(function (buf) {
+        if (!buf) { return; }
+        if (buf.byteLength === 0) { next(); return; }
+        loadSongFromBytes(new Uint8Array(buf), name);
+      }).catch(function () { next(); });
+    }
+    next();
   }
 
   /* ---------- 버튼 연결 ---------- */
@@ -730,7 +1767,22 @@
     markOn(btn, btns);
     shift = parseInt(btn.getAttribute("data-shift"), 10);
     renderStrip();
+    buildSheet();
     renderStage();
+  });
+
+  bindRow("viewRow", function (btn, btns) {
+    markOn(btn, btns);
+    viewMode = btn.getAttribute("data-view");
+    var i;
+    for (i = 0; i < btns.length; i++) {
+      btns[i].setAttribute("aria-pressed", btns[i] === btn ? "true" : "false");
+    }
+    document.body.className = viewMode === "sheet" ? "sheet-mode" : "";
+    if (viewMode === "sheet") {
+      syncSheetStatus();
+      highlightSheet();
+    }
   });
 
   bindRow("partRow", function (btn) {
@@ -754,6 +1806,27 @@
   el("bpm60").onclick = function () { setBpm(60); };
   el("bpm75").onclick = function () { setBpm(75); };
 
+  el("openFileBtn").onclick = function () { el("fileInput").click(); };
+  el("resetSongBtn").onclick = function () {
+    resetToDefault("기본 Europa 샘플로 돌아왔습니다.", false);
+  };
+  el("fileInput").onchange = function () {
+    var input = el("fileInput");
+    var file = input.files && input.files[0];
+    if (!file) { return; }
+    setFileStatus("파일을 읽는 중입니다: " + file.name, false);
+    var reader = new FileReader();
+    reader.onload = function () {
+      loadSongFromBytes(new Uint8Array(reader.result), file.name);
+      input.value = "";
+    };
+    reader.onerror = function () {
+      resetToDefault("파일을 읽지 못했습니다. 기본 Europa 샘플로 돌아갑니다.", true);
+      input.value = "";
+    };
+    reader.readAsArrayBuffer(file);
+  };
+
   document.onkeydown = function (e) {
     var tag = e.target && e.target.tagName;
     if (e.keyCode === 32 && tag !== "INPUT" && tag !== "BUTTON" && tag !== "TEXTAREA") {
@@ -763,10 +1836,13 @@
   };
 
   /* ---------- 처음 화면 ---------- */
+  buildSheet();
+  buildDiagrams();
   renderStrip();
   renderStage();
   renderDots();
   syncTempoUI();
+  tryAutoLoadSong();
 })();
 </script>
 </body>
