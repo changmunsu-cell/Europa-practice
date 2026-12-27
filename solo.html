@@ -38,7 +38,7 @@
   .stage { text-align: center; padding: 22px 16px 18px 16px; }
   .pos { color: #f2b33d; font-size: 19px; font-weight: 700; min-height: 26px; }
   .now-label { color: #9d968a; font-size: 15px; margin-top: 10px; }
-  .big-tab { font-family: monospace; font-size: 21px; line-height: 1.35; white-space: pre; overflow: hidden; text-align: left; margin: 8px 0; color: #f5f0e6; }
+  .big-tab { font-family: monospace; font-size: 17px; line-height: 1.35; white-space: pre; overflow: hidden; text-align: left; margin: 8px 0; color: #f5f0e6; }
   .now-chord {
     font-size: 104px;
     line-height: 1.08;
@@ -1233,7 +1233,7 @@
 
   function tabTextForBar(bar) {
     var stringCount = loadedSong.stringCount;
-    var colsPerBeat = 4;
+    var colsPerBeat = 8;
     var width = Math.max(8, Math.round(barBeats(bar) * colsPerBeat));
     var rows = [], i, j, col, text;
     for (i = 0; i < stringCount; i++) {
@@ -1253,12 +1253,21 @@
         if (col + j < width) { rows[n.string - 1].chars[col + j] = text.charAt(j); }
       }
     }
-    var lines = [];
+    var ruler = [], rhythm = [];
+    for (j = 0; j < width; j++) { ruler.push(" "); rhythm.push(" "); }
+    for (j = 0; j < barBeats(bar); j++) { ruler[j * colsPerBeat] = String(j + 1); }
+    for (i = 0; i < notes.length; i++) {
+      var rn = notes[i], rc = Math.round(rn.startBeat * colsPerBeat);
+      var rl = rn.durBeats >= 4 ? "온" : rn.durBeats >= 2 ? "2" : rn.durBeats >= 1 ? "4" : rn.durBeats >= 0.5 ? "8" : "16";
+      for (j = 0; j < rl.length; j++) { if (rc + j < width) { rhythm[rc + j] = rl.charAt(j); } }
+    }
+    var lines = ["   " + ruler.join("")];
     for (i = 0; i < rows.length; i++) {
       var lab = rows[i].label;
       while (lab.length < 2) { lab += " "; }
       lines.push(lab + "|" + rows[i].chars.join("") + "|");
     }
+    lines.push("   " + rhythm.join(""));
     return lines.join("\n");
   }
 
