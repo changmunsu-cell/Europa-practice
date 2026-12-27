@@ -1660,6 +1660,7 @@
     nowLabelText = built.hasChords ? "지금 코드" : "지금 음";
     nowLabel.innerHTML = nowLabelText;
     curBar = 0; curBeat = -1;
+    for (var fb = 0; fb < loadedBars.length; fb++) { if (loadedBars[fb].notes && loadedBars[fb].notes.length) { curBar = fb; break; } }
     setBpm(loadedSong.tempo);
     songSubEl.innerHTML = escHtml(
       (loadedSong.artist ? loadedSong.artist + " · " : "") + loadedSong.title);
