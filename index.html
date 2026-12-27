@@ -38,6 +38,7 @@
   .stage { text-align: center; padding: 22px 16px 18px 16px; }
   .pos { color: #f2b33d; font-size: 19px; font-weight: 700; min-height: 26px; }
   .now-label { color: #9d968a; font-size: 15px; margin-top: 10px; }
+  .big-tab { font-family: monospace; font-size: 21px; line-height: 1.35; white-space: pre; overflow: hidden; text-align: left; margin: 8px 0; color: #f5f0e6; }
   .now-chord {
     font-size: 104px;
     line-height: 1.08;
@@ -292,6 +293,7 @@
         <div class="now-label" id="nowLabel">지금 코드</div>
         <div class="now-chord" id="nowChord">Bb7sus4</div>
         <div class="next-line" id="nextLine">다음 코드 <b>Bb7</b></div>
+        <pre class="big-tab" id="bigTab" style="display:none;"></pre>
         <div class="dots" aria-hidden="true">
           <span class="dot" id="dot0"></span><span class="dot" id="dot1"></span><span class="dot" id="dot2"></span><span class="dot" id="dot3"></span>
         </div>
@@ -1044,7 +1046,7 @@
       }
     }
 
-    if (loadedSong && !loadedSong.hasChords && parts.organ && bar.notes) {
+    if (false && loadedSong && bar.notes) {
       for (i = 0; i < bar.notes.length; i++) {
         n = bar.notes[i];
         if (n.type === 1 && n.startBeat >= stepStart && n.startBeat < stepEnd) {
@@ -1105,7 +1107,7 @@
       sheetPosEl = el("sheetPos"), sheetStatusEl = el("sheetStatus"),
       sheetSectionsEl = el("sheetSections"), diagramGridEl = el("diagramGrid"),
       songSubEl = el("songSub"), fileStatusEl = el("fileStatus"),
-      sheetTitleEl = el("sheetTitleText"), sheetNoteEl = el("sheetNote"),
+      sheetTitleEl = el("sheetTitleText"), sheetNoteEl = el("sheetNote"), bigTabEl = el("bigTab"),
       stripNoteEl = el("stripNote");
   var dots = [el("dot0"), el("dot1"), el("dot2"), el("dot3")];
   var chipEls = [];
@@ -1177,6 +1179,10 @@
     if (loadedSong) {
       posText.innerHTML = (bar.marker ? escHtml(bar.marker) + " &middot; " : "") +
         bar.num + " / " + bar.total + " 마디";
+      nowLabel.innerHTML = "솔로 타브 (반주만 재생)";
+      bigTabEl.style.display = "block";
+      bigTabEl.innerHTML = escHtml(tabTextForBar(bar)) + "\n" +
+        escHtml(tabTextForBar(bars[(curBar + 1) % bars.length]));
       if (bar.segs.length) {
         nowChord.innerHTML = escHtml(chordName(segAtBeat(bar, beat)));
         var lnxt = nextSeg(curBar, beat);
@@ -1197,6 +1203,8 @@
           bars[(curBar + 1) % bars.length].num + "마디</b>";
       }
     } else {
+      nowLabel.innerHTML = "지금 코드";
+      bigTabEl.style.display = "none";
       var cur = segAtBeat(bar, beat);
       var nxt = nextSeg(curBar, beat);
       if (sectionKey === "ALL") {
