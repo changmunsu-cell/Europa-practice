@@ -18,7 +18,9 @@ const api=new alphaTab.AlphaTabApi(el,{core:{fontDirectory:'https://cdn.jsdelivr
 display:{layoutMode:alphaTab.LayoutMode.Page,scale:1.15},notation:{elements:{effectChordNames:false,chordDiagrams:false}},
 player:{enablePlayer:true,enableCursor:true,enableUserInteraction:true,soundFont:'https://cdn.jsdelivr.net/npm/@coderline/alphatab@latest/dist/soundfont/sonivox.sf2',scrollElement:document.documentElement}});
 let leadTrack=null,leadMuted=false,soloTracks=[];
-api.scoreLoaded.on(score=>{leadTrack=score.tracks.find(t=>/lead/i.test(t.name))||score.tracks[0];soloTracks=score.tracks.filter(t=>/lead/i.test(t.name)||!t.name.trim());
+api.scoreLoaded.on(score=>{score.stylesheet.globalDisplayChordDiagramsOnTop=false;score.stylesheet.globalDisplayChordDiagramsInScore=false;
+api.settings.notation.elements.set(alphaTab.NotationElement.EffectChordNames,false);
+api.settings.notation.elements.set(alphaTab.NotationElement.ChordDiagrams,false);api.updateSettings();leadTrack=score.tracks.find(t=>/lead/i.test(t.name))||score.tracks[0];soloTracks=score.tracks.filter(t=>/lead/i.test(t.name)||!t.name.trim());
  api.renderTracks([leadTrack]);document.getElementById('status').textContent=score.title+' · '+leadTrack.name;});
 api.playerReady.on(()=>document.getElementById('status').textContent+=' · 재생 준비 완료');
 api.load(bytes);
