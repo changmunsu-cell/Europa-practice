@@ -15,16 +15,16 @@ const B64="GEZJQ0hJRVIgR1VJVEFSIFBSTyB2NS4xMAAAAAAAAAsAAAAKU2hlJ3MgZ29uZQEAAAAAA
 const bytes=Uint8Array.from(atob(B64),c=>c.charCodeAt(0));
 const el=document.getElementById('score');
 const api=new alphaTab.AlphaTabApi(el,{core:{fontDirectory:'https://cdn.jsdelivr.net/npm/@coderline/alphatab@latest/dist/font/'},
-display:{layoutMode:alphaTab.LayoutMode.Page,scale:1.15},
+display:{layoutMode:alphaTab.LayoutMode.Page,scale:1.15},notation:{elements:{effectChordNames:false,chordDiagrams:false}},
 player:{enablePlayer:true,enableCursor:true,enableUserInteraction:true,soundFont:'https://cdn.jsdelivr.net/npm/@coderline/alphatab@latest/dist/soundfont/sonivox.sf2',scrollElement:document.documentElement}});
-let leadTrack=null,leadMuted=false;
-api.scoreLoaded.on(score=>{leadTrack=score.tracks.find(t=>/lead/i.test(t.name))||score.tracks[0];
+let leadTrack=null,leadMuted=false,soloTracks=[];
+api.scoreLoaded.on(score=>{leadTrack=score.tracks.find(t=>/lead/i.test(t.name))||score.tracks[0];soloTracks=score.tracks.filter(t=>/lead/i.test(t.name)||!t.name.trim());
  api.renderTracks([leadTrack]);document.getElementById('status').textContent=score.title+' · '+leadTrack.name;});
 api.playerReady.on(()=>document.getElementById('status').textContent+=' · 재생 준비 완료');
 api.load(bytes);
 document.getElementById('play').onclick=e=>{api.playPause();};
 document.getElementById('stop').onclick=()=>{api.stop();};
 document.getElementById('speed').onchange=e=>{api.playbackSpeed=parseFloat(e.target.value);};
-document.getElementById('lead').onclick=e=>{leadMuted=!leadMuted;if(leadTrack)api.changeTrackMute([leadTrack],leadMuted);e.target.textContent=leadMuted?'솔로 소리 켜기':'솔로 소리 끄기';};
+document.getElementById('lead').onclick=e=>{leadMuted=!leadMuted;if(soloTracks.length)api.changeTrackMute(soloTracks,leadMuted);e.target.textContent=leadMuted?'솔로 소리 켜기':'솔로 소리 끄기';};
 document.getElementById('file').onchange=async e=>{const f=e.target.files[0];if(f)api.load(new Uint8Array(await f.arrayBuffer()));};
 </script></body></html>
